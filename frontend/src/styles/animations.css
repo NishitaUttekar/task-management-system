@@ -1,0 +1,127 @@
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes wave {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(15deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Decorative Elements */
+.decorative-shape {
+  position: absolute;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.shape-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #6a1b9a, #4527a0);
+  filter: blur(30px);
+}
+
+.shape-square {
+  width: 150px;
+  height: 150px;
+  background: linear-gradient(135deg, #1976d2, #64b5f6);
+  filter: blur(25px);
+  transform: rotate(45deg);
+}
+
+.floating-shape {
+  animation: float 6s ease-in-out infinite;
+}
+
+.wave-shape {
+  animation: wave 4s ease-in-out infinite;
+}
+
+/* Enhanced Container Styles */
+.auth-container {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(5px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  animation: slideIn 0.8s ease-out;
+}
+
+.auth-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* Form Elements Animation */
+.form-field {
+  transform-origin: left;
+  animation: slideIn 0.5s ease-out;
+  animation-fill-mode: both;
+}
+
+.form-field:nth-child(1) { animation-delay: 0.2s; }
+.form-field:nth-child(2) { animation-delay: 0.4s; }
+.form-field:nth-child(3) { animation-delay: 0.6s; }
+
+.auth-submit-button {
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.auth-submit-button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(26, 35, 126, 0.3) !important;
+}
+
+/* Background Pattern */
+.app-container {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
+  overflow: hidden;
+}
+
+.background-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(25, 118, 210, 0.08) 0%, transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(3, 169, 244, 0.08) 0%, transparent 25%);
+  z-index: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .decorative-shape {
+    transform: scale(0.7);
+  }
+  
+  .auth-container {
+    margin: 1rem;
+  }
+}
